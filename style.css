@@ -1,0 +1,608 @@
+/* fathers_day/style.css */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(to bottom, #020813 0%, #051329 40%, #0b2240 80%, #103157 100%);
+    color: #f0f4f8;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Starry Background Background */
+.stars, .twinkle {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+}
+
+.stars {
+    background: #000 url('https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?q=80&w=1000&auto=format&fit=crop') repeat top center;
+    opacity: 0.25;
+    z-index: 0;
+}
+
+.twinkle {
+    background: transparent url('https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?q=80&w=1000&auto=format&fit=crop') repeat top center;
+    opacity: 0.15;
+    z-index: 1;
+    animation: move-twinkle 150s linear infinite;
+}
+
+@keyframes move-twinkle {
+    from { background-position: 0 0; }
+    to { background-position: -1000px 500px; }
+}
+
+/* Intro Overlay */
+.intro-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #020813 0%, #081b33 100%);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.intro-overlay.fade-out {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(1.05);
+}
+
+.intro-card {
+    text-align: center;
+    padding: 3rem 2rem;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    background: rgba(5, 19, 41, 0.85);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6), inset 0 0 20px rgba(212,175,55,0.1);
+    border-radius: 8px;
+    max-width: 500px;
+    width: 90%;
+    backdrop-filter: blur(10px);
+}
+
+.intro-title {
+    font-family: 'Cinzel', serif;
+    color: #d4af37;
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+    text-shadow: 0 2px 10px rgba(212,175,55,0.3);
+}
+
+.intro-subtitle {
+    font-weight: 300;
+    color: #cbd5e1;
+    margin-bottom: 2.5rem;
+    line-height: 1.6;
+}
+
+.start-btn {
+    background: linear-gradient(135deg, #d4af37 0%, #aa841b 100%);
+    color: #051329;
+    border: none;
+    padding: 1rem 2.5rem;
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(212,175,55,0.4);
+    transition: all 0.3s ease;
+}
+
+.start-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 25px rgba(212,175,55,0.6);
+    background: linear-gradient(135deg, #f1cc5b 0%, #c59b27 100%);
+}
+
+/* Main Layout */
+.main-container {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100vh;
+    min-height: 650px;
+}
+
+.main-header {
+    text-align: center;
+    padding: 3rem 1.5rem 1rem;
+}
+
+.site-title {
+    font-family: 'Cinzel', serif;
+    color: #d4af37;
+    font-size: 3rem;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 3px 15px rgba(0,0,0,0.8);
+}
+
+.site-tagline {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: #e2e8f0;
+    max-width: 700px;
+    margin: 0 auto 1.5rem;
+    line-height: 1.5;
+}
+
+.instruction-text {
+    font-size: 0.9rem;
+    color: #94a3b8;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    animation: pulseText 2s infinite ease-in-out;
+}
+
+@keyframes pulseText {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+/* Sea and Ocean Scenery */
+.scenery-wrapper {
+    position: relative;
+    width: 100%;
+    height: 60%;
+    min-height: 380px;
+}
+
+.sea-container {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* Waves */
+.wave {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 200%;
+    height: 120px;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,60 C150,100 350,20 500,60 C650,100 850,20 1000,60 C1150,100 1350,20 1500,60 L1500,120 L0,120 Z" fill="%230b2240"/></svg>') repeat-x;
+    background-size: 50% 100%;
+    transform: translate3d(0, 0, 0);
+}
+
+.wave1 {
+    opacity: 0.3;
+    animation: waveMotion 16s linear infinite;
+    z-index: 10;
+    height: 150px;
+}
+
+.wave2 {
+    opacity: 0.5;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,50 C180,90 280,10 480,50 C680,90 780,10 980,50 C1180,90 1280,10 1480,50 L1480,120 L0,120 Z" fill="%23081a33"/></svg>') repeat-x;
+    background-size: 50% 100%;
+    animation: waveMotionReverse 12s linear infinite;
+    z-index: 20;
+    height: 120px;
+    bottom: -10px;
+}
+
+.wave3 {
+    opacity: 0.8;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,40 C120,75 300,5 450,40 C600,75 780,5 930,40 C1080,75 1260,5 1410,40 L1410,120 L0,120 Z" fill="%23051226"/></svg>') repeat-x;
+    background-size: 50% 100%;
+    animation: waveMotion 8s linear infinite;
+    z-index: 30;
+    height: 90px;
+    bottom: -15px;
+}
+
+.wave4 {
+    opacity: 1;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,45 C160,80 260,20 460,45 C660,80 760,20 960,45 C1160,80 1260,20 1460,45 L1460,120 L0,120 Z" fill="%23020914"/></svg>') repeat-x;
+    background-size: 50% 100%;
+    animation: waveMotionReverse 6s linear infinite;
+    z-index: 50;
+    height: 60px;
+    bottom: -20px;
+}
+
+@keyframes waveMotion {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+@keyframes waveMotionReverse {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0); }
+}
+
+/* Ship Styling */
+.ship-wrapper {
+    position: absolute;
+    bottom: 45px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 25;
+    animation: shipFloat 5s ease-in-out infinite;
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    justify-content: center;
+}
+
+@keyframes shipFloat {
+    0%, 100% { transform: translate(-50%, 0) rotate(-1.5deg); }
+    50% { transform: translate(-50%, -12px) rotate(1.5deg); }
+}
+
+.ship {
+    position: relative;
+    width: 480px;
+    height: 130px;
+    background: linear-gradient(to bottom, #111e30 0%, #08101a 100%);
+    border-radius: 0 0 120px 150px / 0 0 70px 60px;
+    border-top: 5px solid #d4af37;
+    box-shadow: inset 0 10px 20px rgba(255,255,255,0.05), 0 15px 30px rgba(0,0,0,0.5);
+}
+
+/* Abstract architectural features of a majestic ship */
+.cabin {
+    position: absolute;
+    top: -45px;
+    left: 80px;
+    width: 260px;
+    height: 45px;
+    background: linear-gradient(to bottom, #18283d 0%, #0f1a29 100%);
+    border-top: 3px solid #d4af37;
+    border-radius: 10px 5px 0 0;
+}
+
+.bridge {
+    position: absolute;
+    top: -75px;
+    left: 210px;
+    width: 110px;
+    height: 32px;
+    background: linear-gradient(to bottom, #203552 0%, #111e30 100%);
+    border-top: 2px solid #d4af37;
+    border-radius: 6px 15px 0 0;
+}
+
+.mast {
+    position: absolute;
+    top: -125px;
+    left: 170px;
+    width: 6px;
+    height: 125px;
+    background: #d4af37;
+    border-radius: 3px;
+}
+
+.mast::after {
+    content: '';
+    position: absolute;
+    top: 15px;
+    left: 6px;
+    width: 0;
+    height: 0;
+    border-top: 12px solid transparent;
+    border-bottom: 12px solid transparent;
+    border-left: 25px solid #a31d1d;
+}
+
+/* Portholes / Glowing Windows */
+.portholes-container {
+    position: absolute;
+    top: 30px;
+    left: 40px;
+    right: 40px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.porthole-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+}
+
+.porthole {
+    width: 54px;
+    height: 54px;
+    background: #111;
+    border: 4px solid #d4af37;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 5;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    background: radial-gradient(circle, #fffbe0 0%, #f7d763 50%, #b8860b 100%);
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+}
+
+.porthole-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+    position: relative;
+    overflow: hidden;
+}
+
+.porthole-inner::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent 45%, rgba(255,255,255,0.6) 50%, transparent 55%);
+    transition: transform 0.6s ease;
+    transform: translate(-30%, -30%);
+}
+
+.porthole-glow {
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    width: 70px;
+    height: 70px;
+    background: radial-gradient(circle, rgba(247,215,99,0.6) 0%, rgba(247,215,99,0) 70%);
+    border-radius: 50%;
+    z-index: 2;
+    animation: pulseGlow 2.5s infinite ease-in-out;
+    pointer-events: none;
+    transition: all 0.4s ease;
+}
+
+.porthole-tag {
+    margin-top: 8px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+    transition: color 0.3s ease;
+}
+
+/* Hover and Interactions */
+.porthole-wrapper:hover .porthole {
+    transform: scale(1.18);
+    border-color: #ffffff;
+    box-shadow: 0 0 20px rgba(255,255,255,0.4);
+}
+
+.porthole-wrapper:hover .porthole-inner::before {
+    transform: translate(30%, 30%);
+}
+
+.porthole-wrapper:hover .porthole-glow {
+    background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(247,215,99,0) 70%);
+    transform: scale(1.3);
+}
+
+.porthole-wrapper:hover .porthole-tag {
+    color: #d4af37;
+}
+
+@keyframes pulseGlow {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.15); opacity: 0.9; }
+}
+
+/* Modal Windows styling */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.modal.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(2, 6, 12, 0.85);
+    backdrop-filter: blur(8px);
+}
+
+.modal-wrapper {
+    position: relative;
+    background: linear-gradient(145deg, #06152b 0%, #0a2246 100%);
+    width: 90%;
+    max-width: 950px;
+    max-height: 85vh;
+    border-radius: 12px;
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.7);
+    overflow-y: auto;
+    transform: translateY(40px) scale(0.95);
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    z-index: 10002;
+}
+
+.modal.active .modal-wrapper {
+    transform: translateY(0) scale(1);
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    font-size: 2.5rem;
+    cursor: pointer;
+    transition: color 0.3s ease, transform 0.3s ease;
+    z-index: 10;
+    line-height: 1;
+}
+
+.close-btn:hover {
+    color: #d4af37;
+    transform: rotate(90deg);
+}
+
+.modal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    min-height: 500px;
+}
+
+.modal-image-side {
+    position: relative;
+    overflow: hidden;
+    background: #020813;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.modal-image-side img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.modal-text-side {
+    padding: 3.5rem 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.modal-text-side h2 {
+    font-family: 'Cinzel', serif;
+    color: #d4af37;
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    padding-bottom: 0.5rem;
+}
+
+.letter-content {
+    font-weight: 300;
+    line-height: 1.7;
+    color: #e2e8f0;
+    font-size: 1rem;
+}
+
+.letter-content p {
+    margin-bottom: 1.2rem;
+}
+
+.signature {
+    margin-top: 2rem;
+    font-family: 'Cinzel', serif;
+    color: #d4af37;
+    font-style: italic;
+}
+
+.signature span {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #ffffff;
+    display: block;
+    margin-top: 0.2rem;
+}
+
+/* Custom Scrollbar for Modal Text */
+.modal-wrapper::-webkit-scrollbar {
+    width: 8px;
+}
+.modal-wrapper::-webkit-scrollbar-track {
+    background: #06152b;
+}
+.modal-wrapper::-webkit-scrollbar-thumb {
+    background: #d4af37;
+    border-radius: 4px;
+}
+
+/* Responsiveness Rules */
+@media (max-width: 900px) {
+    .modal-grid {
+        grid-template-columns: 1fr;
+    }
+    .modal-image-side {
+        height: 300px;
+        border-right: none;
+        border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+    .modal-wrapper {
+        max-height: 90vh;
+        width: 92%;
+    }
+    .modal-text-side {
+        padding: 2rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .site-title {
+        font-size: 2rem;
+    }
+    .site-tagline {
+        font-size: 0.95rem;
+    }
+    .ship-wrapper {
+        transform: translate(-50%, 0) scale(0.75);
+        bottom: 25px;
+    }
+    @keyframes shipFloat {
+        0%, 100% { transform: translate(-50%, 0) scale(0.75) rotate(-1.5deg); }
+        50% { transform: translate(-50%, -8px) scale(0.75) rotate(1.5deg); }
+    }
+    .main-header {
+        padding-top: 1.5rem;
+    }
+    .intro-title {
+        font-size: 1.7rem;
+    }
+}

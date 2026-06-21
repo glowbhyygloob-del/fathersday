@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Father's Day, Captain</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <audio id="bg-music" src="iris.mp3" loop></audio>
+
+    <div class="stars"></div>
+    <div class="twinkle"></div>
+
+    <div id="overlay" class="intro-overlay">
+        <div class="intro-card">
+            <h1 class="intro-title">Happy Father's Day, Captain</h1>
+            <p class="intro-subtitle">Welcome aboard a tribute of love, strength, and guidance.</p>
+            <button id="start-btn" class="start-btn">Step Aboard</button>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <header class="main-header">
+            <h1 class="site-title">Happy Father's Day, Captain</h1>
+            <p class="site-tagline">To the man who guides our family through every storm with wisdom and devotion.</p>
+            <p class="instruction-text">Click the glowing portholes on the ship to explore our memories</p>
+        </header>
+
+        <div class="scenery-wrapper">
+            <div class="sea-container">
+                <div class="wave wave1"></div>
+                <div class="wave wave2"></div>
+                <div class="wave wave3"></div>
+                
+                <div class="ship-wrapper">
+                    <div class="ship" id="ship-hull">
+                        <div class="cabin"></div>
+                        <div class="bridge"></div>
+                        <div class="mast"></div>
+                        <div class="portholes-container">
+                            <div class="porthole-wrapper" data-target="modal-family">
+                                <div class="porthole-glow"></div>
+                                <div class="porthole">
+                                    <div class="porthole-inner"></div>
+                                </div>
+                                <span class="porthole-tag">Our Anchor</span>
+                            </div>
+                            <div class="porthole-wrapper" data-target="modal-medad">
+                                <div class="porthole-glow"></div>
+                                <div class="porthole">
+                                    <div class="porthole-inner"></div>
+                                </div>
+                                <span class="porthole-tag">My Guide</span>
+                            </div>
+                            <div class="porthole-wrapper" data-target="modal-captain">
+                                <div class="porthole-glow"></div>
+                                <div class="porthole">
+                                    <div class="porthole-inner"></div>
+                                </div>
+                                <span class="porthole-tag">The Captain</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="wave wave4"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-family" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-wrapper">
+            <button class="close-btn" aria-label="Close modal">&times;</button>
+            <div class="modal-grid">
+                <div class="modal-image-side">
+                    <img src="FAMILY.png" alt="Our Beautiful Family Picture">
+                </div>
+                <div class="modal-text-side">
+                    <h2>To Our Anchor & Protector</h2>
+                    <div class="letter-content">
+                        <p>Dearest Dad,</p>
+                        <p>Looking at our whole family—all six of us siblings, Mom, and you—we are filled with overwhelming gratitude for the beautiful life you have built for us. Your love reaches every single one of us completely and unconditionally. You work tirelessly and carry heavy sacrifices behind the scenes, ensuring we always have a safe harbor and a warm home.</p>
+                        <p>You lead our large family with endless patience and protective care, much like a master captain expertly navigating a grand vessel across the vast ocean. Thank you for keeping us united, for supporting our dreams, and for being the unbreakable pillar of strength that keeps our entire family strong. We love you more than words can ever say.</p>
+                        <p class="signature">With all our love,<br><span>Your Grateful Family</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-medad" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-wrapper">
+            <button class="close-btn" aria-label="Close modal">&times;</button>
+            <div class="modal-grid">
+                <div class="modal-image-side">
+                    <img src="medad.jpg" alt="Me and My Dad">
+                </div>
+                <div class="modal-text-side">
+                    <h2>To My Safe Harbor</h2>
+                    <div class="letter-content">
+                        <p>Dad,</p>
+                        <p>Every memory I share with you is a treasure that I hold deep in my heart. Out of all the titles you hold, being your child is my absolute greatest pride. Thank you for making me feel so incredibly safe, profoundly loved, and always guided, no matter how turbulent or unpredictable the waters of life can get.</p>
+                        <p>Your gentle reassurance, warmth, and quiet emotional strength give me the courage to face any challenge. Whenever I feel lost, your wisdom is the compass that points me back in the right direction. Thank you for the shared laughs, the heartfelt lessons, and the endless devotion you pour into my life. I love you so deeply, Dad.</p>
+                        <p class="signature">Forever your grateful child,<br><span>With All My Heart</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-captain" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-wrapper">
+            <button class="close-btn" aria-label="Close modal">&times;</button>
+            <div class="modal-grid">
+                <div class="modal-image-side">
+                    <img src="captain.jpg" alt="Captain Dad">
+                </div>
+                <div class="modal-text-side">
+                    <h2>To Our Commander & Inspiration</h2>
+                    <div class="letter-content">
+                        <p>Captain,</p>
+                        <p>To the world, you are a master of the seas, defined by brilliant intelligence, flawless discipline, and exceptional leadership. But to us, you are even more: you are the brilliant mind and courageous heart that inspires our entire household. The sheer focus, deep wisdom, and inner strength you command inspire all of us to live with honor and purpose.</p>
+                        <p>You manage the heaviest responsibilities with absolute grace, proving every day that a true leader doesn't just navigate by the stars, but carries the light within himself. We are profoundly proud to call you our father. Thank you for showing us what true integrity, resilience, and unconditional love look like. Happy Father's Day to the Captain of our hearts.</p>
+                        <p class="signature">With utmost respect and pride,<br><span>Your Loving Crew</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
